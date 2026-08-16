@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOID Scripts — Premium XIM Matrix Scripts</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: #050505;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Background */
+
+    .background {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(130, 70, 255, .16), transparent 30%),
+        radial-gradient(circle at 10% 50%, rgba(0, 180, 255, .08), transparent 25%),
+        #050505;
+    }
+
+    .grid {
+      position: absolute;
+      inset: 0;
+      opacity: .12;
+      background-image:
+        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .35;
+      animation: float 10s ease-in-out infinite;
+    }
+
+    .orb.one {
+      width: 280px;
+      height: 280px;
+      background: #7c3cff;
+      top: 10%;
+      left: -80px;
+    }
+
+    .orb.two {
+      width: 320px;
+      height: 320px;
+      background: #006eff;
+      right: -100px;
+      top: 35%;
+      animation-delay: -3s;
+    }
+
+    .orb.three {
+      width: 220px;
+      height: 220px;
+      background: #a020f0;
+      left: 45%;
+      bottom: 5%;
+      animation-delay: -6s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(30px, -40px) scale(1.1);
+      }
+    }
+
+    /* Navbar */
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(18px);
+      background: rgba(5,5,5,.55);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #9b6cff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      transition: .25s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-btn {
+      padding: 11px 18px;
+      border: 1px solid rgba(155,108,255,.45);
+      border-radius: 10px;
+      background: rgba(155,108,255,.08);
+      color: #fff;
+      transition: .3s;
+    }
+
+    .nav-btn:hover {
+      background: #8b5cf6;
+      box-shadow: 0 0 30px rgba(139,92,246,.35);
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 130px 20px 80px;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      animation: heroIn 1s ease forwards;
+    }
+
+    @keyframes heroIn {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 8px 14px;
+      border: 1px solid rgba(155,108,255,.35);
+      border-radius: 999px;
+      background: rgba(155,108,255,.08);
+      color: #c7b5ff;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 25px;
+      box-shadow: 0 0 30px rgba(139,92,246,.08);
+    }
+
+    h1 {
+      font-size: clamp(50px, 8vw, 100px);
+      line-height: .95;
+      letter-spacing: -5px;
+      font-weight: 900;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, #fff, #9b6cff, #66d9ff, #fff);
+      background-size: 250%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradient 5s linear infinite;
+    }
+
+    @keyframes gradient {
+      to {
+        background-position: 250%;
+      }
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 30px auto;
+      color: #999;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,.1);
+      transition: .3s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: #050505;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 40px rgba(255,255,255,.18);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.04);
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,.09);
+      transform: translateY(-4px);
+    }
+
+    /* Sections */
+
+    section {
+      padding: 110px 6%;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 60px;
+    }
+
+    .section-head .label {
+      color: #9b6cff;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(34px, 5vw, 55px);
+      letter-spacing: -2px;
+      margin-bottom: 16px;
+    }
+
+    .section-head p {
+      color: #888;
+      line-height: 1.7;
+    }
+
+    /* Products */
+
+    .products {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      position: relative;
+      padding: 30px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.08);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.015));
+      backdrop-filter: blur(20px);
+      transition: .45s cubic-bezier(.2,.8,.2,1);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: #8b5cf6;
+      filter: blur(100px);
+      opacity: 0;
+      top: -80px;
+      right: -80px;
+      transition: .45s;
+    }
+
+    .card:hover {
+      transform: translateY(-12px) rotateX(2deg);
+      border-color: rgba(155,108,255,.4);
+      box-shadow: 0 25px 70px rgba(0,0,0,.45);
+    }
+
+    .card:hover::before {
+      opacity: .25;
+    }
+
+    .popular {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #8b5cf6;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .card h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .card-description {
+      color: #888;
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 70px;
+    }
+
+    .price {
+      margin: 25px 0;
+      font-size: 40px;
+      font-weight: 900;
+    }
+
+    .price small {
+      font-size: 13px;
+      color: #777;
+      font-weight: 500;
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .features li {
+      color: #aaa;
+      font-size: 14px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+
+    .features li::before {
+      content: "✓";
+      color: #9b6cff;
+      margin-right: 10px;
+      font-weight: 800;
+    }
+
+    .card .btn {
+      width: 100%;
+      text-align: center;
+      display: block;
+    }
+
+    /* Features */
+
+    .feature-grid {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      padding: 28px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.07);
+      background: rgba(255,255,255,.025);
+      transition: .3s;
+    }
+
+    .feature:hover {
+      transform: translateY(-7px);
+      background: rgba(255,255,255,.045);
+    }
+
+    .icon {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .feature h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .feature p {
+      color: #777;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* FAQ */
+
+    .faq {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    details {
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding: 22px 0;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details p {
+      color: #888;
+      line-height: 1.7;
+      margin-top: 15px;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding: 35px 6%;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: #666;
+      font-size: 13px;
+    }
+
+    /* Reveal */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: 1s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .products {
+        grid-template-columns: 1fr;
+        max-width: 550px;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 80px 5%;
+      }
+
+      h1 {
+        letter-spacing: -3px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background">
+    <div class="grid"></div>
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+  </div>
+
+  <nav>
+    <a href="#" class="logo">VOID<span>.</span></a>
+
+    <div class="nav-links">
+      <a href="#scripts">Scripts</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <a href="#scripts" class="nav-btn">Shop Now</a>
+  </nav>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="badge">✦ PREMIUM XIM MATRIX SCRIPTS</div>
+
+        <h1>
+          PLAY<br>
+          <span>DIFFERENT.</span>
+        </h1>
+
+        <p>
+          Premium scripts für dein Setup. Sauberes Design,
+          einfache Einrichtung und regelmäßige Updates —
+          alles an einem Ort.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#scripts" class="btn btn-primary">View Scripts →</a>
+          <a href="#features" class="btn btn-secondary">Explore Features</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="scripts">
+
+      <div class="section-head reveal">
+        <div class="label">The Collection</div>
+        <h2>Choose your level.</h2>
+        <p>
+          Wähle das Paket, das zu deinem Setup passt.
+          Alle Produkte können später mit deinem echten Checkout verbunden werden.
+        </p>
+      </div>
+
+      <div class="products">
+
+        <div class="card reveal">
+          <h3>Starter</h3>
+          <p class="card-description">
+            Der perfekte Einstieg für neue Nutzer.
+          </p>
+
+          <div class="price">
+            €9.99 <small>/ einmalig</small>
+          </div>
+
+          <ul class="features">
+            <li>Starter Script</li>
+            <li>Basis-Konfiguration</li>
+            <li>Setup Guide</li>
+            <li>Updates</li>
+          </ul>
+
+          <a href="#" class="btn btn-secondary">Buy Starter</a>
+        </div>
+
+        <div class="card reveal">
+          <div class="popular">MOST POPULAR</div>
+
+          <h3>Pro</h3>
+          <p class="card-description">
+            Mehr Funktionen für anspruchsvollere Setups.
+          </p>
+
+          <div class="price">
+            €19.99 <small>/ einmalig</small>
+          </div>
+
+          <ul class="features">
+            <li>Pro Script</li>
+            <li>Erweiterte Konfiguration</li>
+            <li>Premium Presets</li>
+            <li>Priority Updates</li>
+          </ul>
+
+          <a href="#" class="btn btn-primary">Buy Pro</a>
+        </div>
+
+        <div class="card reveal">
+          <h3>Ultimate</h3>
+          <p class="card-description">
+            Das komplette Premium-Paket für dein Setup.
+          </p>
+
+          <div class="price">
+            €34.99 <small>/ einmalig</small>
+          </div>
+
+          <ul class="features">
+            <li>Ultimate Script</li>
+            <li>Alle Premium Presets</li>
+            <li>Advanced Configuration</li>
+            <li>Priority Support</li>
+          </ul>
+
+          <a href="#" class="btn btn-secondary">Buy Ultimate</a>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="features">
+
+      <div class="section-head reveal">
+        <div class="label">Why VOID?</div>
+        <h2>Built for premium.</h2>
+        <p>
+          Eine moderne Plattform für digitale Produkte mit Fokus
+          auf Geschwindigkeit, Übersichtlichkeit und Premium-Look.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+
+        <div class="feature reveal">
+          <div class="icon">⚡</div>
+          <h3>Fast Delivery</h3>
+          <p>
+            Digitale Produkte können direkt nach dem Kauf bereitgestellt werden.
+          </p>
+        </div>
+
+        <div class="feature reveal">
+          <div class="icon">🔄</div>
+          <h3>Regular Updates</h3>
+          <p>
+            Halte deine Produkte aktuell und veröffentliche neue Versionen.
+          </p>
+        </div>
+
+        <div class="feature reveal">
+          <div class="icon">💎</div>
+          <h3>Premium Design</h3>
+          <p>
+            Hochwertiges Dark-UI mit Animationen und modernen Effekten.
+          </p>
+        </div>
+
+        <div class="feature reveal">
+          <div class="icon">🛡️</div>
+          <h3>Secure Checkout</h3>
+          <p>
+            Verbinde später deinen bevorzugten Zahlungsanbieter.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="faq">
+
+      <div class="section-head reveal">
+        <div class="label">FAQ</div>
+        <h2>Questions?</h2>
+      </div>
+
+      <div class="faq">
+
+        <details class="reveal">
+          <summary>Wie erhalte ich mein Produkt?</summary>
+          <p>
+            Nach erfolgreicher Zahlung kann dein Shop automatisch
+            einen Download oder einen individuellen Zugang bereitstellen.
+          </p>
+        </details>
+
+        <details class="reveal">
+          <summary>Kann ich die Produkte selbst verwalten?</summary>
+          <p>
+            Ja. Die Website kann später mit einem Backend verbunden werden,
+            damit du Produkte, Preise und Kunden verwalten kannst.
+          </p>
+        </details>
+
+        <details class="reveal">
+          <summary>Kann ich Discord integrieren?</summary>
+          <p>
+            Ja. Ein Discord-Button oder ein automatischer
+            Rollen-/Zugangsprozess kann ergänzt werden.
+          </p>
+        </details>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <div>© 2026 VOID Scripts. All rights reserved.</div>
+    <div>Premium Digital Products</div>
+  </footer>
+
+  <script>
+    // Scroll reveal animation
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach(el => {
+      observer.observe(el);
+    });
+
+    // Subtle mouse movement for background orbs
+    document.addEventListener("mousemove", e => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 20;
+      const y = (e.clientY / window.innerHeight - 0.5) * 20;
+
+      document.querySelector(".one").style.transform =
+        `translate(${x}px, ${y}px)`;
+
+      document.querySelector(".two").style.transform =
+        `translate(${-x}px, ${-y}px)`;
+    });
+  </script>
+
+</body>
+</html>
